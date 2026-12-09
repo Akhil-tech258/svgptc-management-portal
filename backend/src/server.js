@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const path = require('path');
+const mcpStatsRoutes = require("./routes/mcpStatsRoutes");
 require('dotenv').config();
 
 const db = require('./config/db');
@@ -31,7 +32,7 @@ const allowedOrigins = [
   'https://akhil-tech258.github.io',
   'https://svgptc-management.onrender.com'
 ];
-
+app.use("/api/mcp/stats", mcpStatsRoutes);
 app.use(cors({
   origin: (origin, callback) => {
     // Allow non-browser requests (Postman, curl, Termux mobile tests, local file://)
