@@ -1,5 +1,6 @@
 from dotenv import load_dotenv
-from fastmcp import FastMCP
+from fastmcp import FastMC
+import os
 
 from services.student_service import get_total_students
 from services.faculty_service import get_total_faculty
@@ -22,4 +23,10 @@ def faculty_count() -> dict:
 
 
 if __name__ == "__main__":
-    mcp.run()
+    port = int(os.environ.get("PORT", "10000"))
+
+    mcp.run(
+        transport="streamable-http",
+        host="0.0.0.0",
+        port=port,
+    )
