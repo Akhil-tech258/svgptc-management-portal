@@ -41,3 +41,4 @@ sample-cloud-test/
 
 # Private Member Specific Documentation (Local Only)
 *AKHIL*.md
+mcp-server/.env
