@@ -1,5 +1,5 @@
 from dotenv import load_dotenv
-from fastmcp import FastMC
+from fastmcp import FastMCP
 import os
 
 from services.student_service import get_total_students
